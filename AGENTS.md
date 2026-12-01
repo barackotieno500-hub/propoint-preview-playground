@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep shared navigation and footer in the root shell and content in distinct leaf routes, so every page has its own URL and metadata.
+- Use reusable HTML/CSS product previews with local sample state, so device and module interactions stay coherent without presenting demo data as live records.
+- Keep enquiry forms front-end-only and prepare a mailto handoff with explicit unsent feedback, because this stage does not include message delivery or storage.
+- Define visual tokens and reusable layout styles in src/styles.css, so page components remain consistent and theme-adherent.
