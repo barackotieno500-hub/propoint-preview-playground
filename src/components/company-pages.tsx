@@ -28,6 +28,7 @@ import {
 } from "./marketing-sections";
 import { DemoCTA } from "./site-shell";
 import { industries } from "@/lib/site-data";
+import { businessImages } from "@/lib/business-images";
 export function IntegrationsPage() {
   const items = [
     {
@@ -121,16 +122,19 @@ export function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Solutions & industries"
-        title="Technology for the way you work."
+        title="Solutions for your industry"
         description="Explore capabilities for your operational context. These are illustrative audiences—not claims of specific deployments."
       />
       <section className="section">
         <div className="container industry-list">
           {industries.map((i) => (
             <article className="industry-item" key={i.name}>
-              <div className="icon-box shrink-0">
-                <i.icon />
-              </div>
+              <img
+                className="industry-photo"
+                src={businessImages.find((image) => image.id === ({ "Retail & distribution": "retail", "Healthcare": "healthcare", "Hospitality & food operations": "hospitality", "Manufacturing": "manufacturing", "Field sales & delivery": "delivery" }[i.name]))?.image}
+                alt={i.name}
+                width={1536} height={1024} loading="lazy"
+              />
               <div>
                 <h3>{i.name}</h3>
                 <p>{i.description}</p>
@@ -212,7 +216,7 @@ export function HealthcarePage() {
     <>
       <PageHero
         eyebrow="Funsoft HMIS / ERP"
-        title="Connected workflows. Better-informed healthcare operations."
+        title="Funsoft Healthcare HMIS / ERP"
         description="Healthcare information systems for hospitals and clinics, connecting patient administration, departments, pharmacy, billing and management."
       />
       <section className="section">
@@ -357,7 +361,7 @@ export function AboutPage() {
     <>
       <PageHero
         eyebrow="About ProPoint Technologies"
-        title="Connecting people, processes and data."
+        title="ProPoint Technologies"
         description="ProPoint Technologies provides practical, scalable ICT solutions for organisations in Kenya and East Africa—from enterprise systems to implementation and ongoing support."
       />
       <section className="section">

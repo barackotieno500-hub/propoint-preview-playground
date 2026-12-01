@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { modules, services, implementation } from "@/lib/site-data";
 import { Button } from "@/components/ui/button";
+import { BusinessHero } from "./business-hero";
+import { businessImages } from "@/lib/business-images";
 export function Workflow() {
   const items = [
     {
@@ -226,23 +228,14 @@ export function PageHero({
   title: string;
   description: string;
 }) {
+  const gallery = eyebrow.includes("About") || eyebrow.includes("industries");
+  const sector = eyebrow.includes("Funsoft") ? "healthcare" : eyebrow.includes("services") ? "manufacturing" : "distribution";
   return (
-    <section className="page-hero">
-      <div className="container">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p>{description}</p>
-        <div className="hero-actions">
-          <Button asChild variant="hero">
-            <Link to="/contact">
-              Request a consultation <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild variant="heroOutline">
-            <Link to="/inventory-erp">Explore Inventory ERP</Link>
-          </Button>
-        </div>
-      </div>
-    </section>
+    <BusinessHero
+      eyebrow={eyebrow}
+      title={title}
+      description={description}
+      images={gallery ? businessImages : businessImages.filter((item) => item.id === sector)}
+    />
   );
 }

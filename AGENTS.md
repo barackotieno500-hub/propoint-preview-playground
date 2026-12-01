@@ -34,3 +34,4 @@ use the editor.
 - Use reusable HTML/CSS product previews with local sample state, so device and module interactions stay coherent without presenting demo data as live records.
 - Keep enquiry forms front-end-only and prepare a mailto handoff with explicit unsent feedback, because this stage does not include message delivery or storage.
 - Define visual tokens and reusable layout styles in src/styles.css, so page components remain consistent and theme-adherent.
+- Keep sector imagery in a shared browser-safe catalog and use one reusable photo hero with pause, manual selection and reduced-motion support, so sector presentation stays consistent and accessible.

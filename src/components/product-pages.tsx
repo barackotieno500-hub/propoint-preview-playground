@@ -24,7 +24,6 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 import {
-  HeroProduct,
   DesktopPreview,
   DevicePreview,
   MobilePreview,
@@ -40,44 +39,16 @@ import {
 } from "./marketing-sections";
 import { DemoCTA } from "./site-shell";
 import { modules } from "@/lib/site-data";
+import { BusinessHero } from "./business-hero";
 export function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">Built for your business. Connected for growth.</span>
-            <h1>
-              Your whole business.
-              <br />
-              <span>One connected ERP.</span>
-            </h1>
-            <p className="hero-copy">
-              Bring sales, stock, purchasing, payments and everyday operations together. Get a
-              clearer view of your business—with ProPoint Inventory ERP.
-            </p>
-            <div className="hero-actions">
-              <Button asChild variant="hero">
-                <Link to="/contact">
-                  Request an ERP Demo <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild variant="heroOutline">
-                <Link to="/erp-features">Explore ERP Features</Link>
-              </Button>
-            </div>
-            <div className="hero-note">
-              <span>
-                <Check /> Desktop & mobile
-              </span>
-              <span>
-                <Check /> Configured for your business
-              </span>
-            </div>
-          </div>
-          <HeroProduct />
-        </div>
-      </section>
+      <BusinessHero
+        eyebrow="Connected technology for everyday business"
+        title="ProPoint Inventory ERP"
+        description="Your whole business. One connected ERP. Bring sales, stock, purchasing, payments and everyday operations together."
+        product
+      />
       <div className="coverage">
         <div className="container coverage-inner">
           <span className="coverage-label">
@@ -223,41 +194,12 @@ const faq = [
 export function InventoryPage() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">ProPoint Inventory ERP</span>
-            <h1>
-              From stock to sale.
-              <br />
-              <span>Everything connected.</span>
-            </h1>
-            <p className="hero-copy">
-              One workspace for inventory, purchasing, sales, finance and fulfilment. Configure your
-              ERP around your business—not the other way around.
-            </p>
-            <div className="hero-actions">
-              <Button asChild variant="hero">
-                <Link to="/contact">
-                  Request a Demo <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild variant="heroOutline">
-                <Link to="/erp-features">View Features</Link>
-              </Button>
-            </div>
-            <div className="hero-note">
-              <span>
-                <Monitor /> Desktop workspace
-              </span>
-              <span>
-                <Smartphone /> Mobile access
-              </span>
-            </div>
-          </div>
-          <HeroProduct />
-        </div>
-      </section>
+      <BusinessHero
+        eyebrow="From stock to sale. Everything connected."
+        title="ProPoint Inventory ERP"
+        description="One workspace for inventory, purchasing, sales, finance and fulfilment—configured around the way your business works."
+        product
+      />
       <section className="section">
         <div className="container">
           <div className="section-heading mx-auto text-center">

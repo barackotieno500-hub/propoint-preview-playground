@@ -50,6 +50,12 @@
   --destructive: oklch(0.57 0.21 27);
   --shadow-device: 0 22px 65px oklch(0.25 0.05 259 / 0.13), 0 2px 6px oklch(0.25 0.05 259 / 0.08);
   --shadow-phone: 0 16px 35px oklch(0.2 0.04 258 / 0.2);
+  --photo-foreground: oklch(1 0 0);
+  --photo-muted: oklch(0.93 0.008 250);
+  --photo-shade: linear-gradient(90deg, oklch(0.17 0.03 259 / 0.93) 0%, oklch(0.17 0.03 259 / 0.8) 31%, oklch(0.17 0.03 259 / 0.12) 67%, transparent 100%);
+  --photo-base-shade: linear-gradient(0deg, oklch(0.17 0.03 259 / 0.82), transparent 35%);
+  --photo-border: oklch(1 0 0 / 0.35);
+  --photo-control: oklch(1 0 0 / 0.13);
 }
 * {
   border-color: var(--border);
@@ -1640,4 +1646,66 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.business-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--photo-foreground); }
+.business-backdrops, .business-shade { position: absolute; inset: 0; z-index: -1; }
+.business-backdrop { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; opacity: 0; transform: scale(1.035); transition: opacity 1.2s ease, transform 7s linear; }
+.business-backdrop.is-active { opacity: 1; transform: scale(1); }
+.business-shade { background: var(--photo-shade); }
+.business-shade::after { content: ""; position: absolute; inset: 0; background: var(--photo-base-shade); }
+.business-hero-inner { min-height: clamp(400px, 70svh, 640px); display: flex; flex-direction: column; justify-content: center; padding-top: 42px; padding-bottom: 18px; }
+.business-hero-copy { max-width: 570px; margin-top: auto; margin-bottom: 38px; }
+.business-hero .eyebrow { color: var(--photo-muted); letter-spacing: 0; font-size: 11px; margin-bottom: 18px; }
+.business-hero h1 { font-size: 50px; line-height: 1.12; margin: 0 0 20px; font-weight: 800; max-width: 570px; }
+.business-hero-copy > p { font-size: 16px; line-height: 1.7; max-width: 440px; color: var(--photo-muted); margin: 0 0 26px; }
+.business-hero .photo-outline { color: var(--photo-foreground); border-color: var(--photo-border); background: transparent; }
+.business-hero .photo-outline:hover { background: var(--photo-control); }
+.business-market { display: block; font-size: 11px; margin-top: 19px; color: var(--photo-muted); }
+.business-gallery-footer { border-top: 1px solid var(--photo-border); padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: auto; }
+.business-caption { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.business-counter { font-size: 11px; color: var(--photo-muted); white-space: nowrap; }
+.business-caption a { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; }
+.business-caption a svg { width: 16px; }
+.business-caption p { margin: 3px 0 0; font-size: 12px; color: var(--photo-muted); }
+.business-gallery-controls, .business-gallery-dots { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.business-gallery-dots { gap: 0; margin-right: 14px; }
+.business-hero .gallery-control { color: var(--photo-foreground); border: 1px solid var(--photo-border); border-radius: 50%; }
+.business-hero .gallery-control:hover, .business-hero .gallery-dot:hover { background: var(--photo-control); color: var(--photo-foreground); }
+.business-hero .gallery-dot { width: 24px; border-radius: 0; }
+.gallery-dot span { width: 5px; height: 5px; border-radius: 50%; background: var(--photo-border); }
+.gallery-dot[aria-pressed="true"] span { width: 18px; border-radius: 3px; background: var(--photo-foreground); }
+.business-image-note { text-align: right; font-size: 9px; color: var(--photo-muted); margin-top: 10px; }
+.industry-item:has(.industry-photo) { display: block; padding-top: 0; overflow: hidden; }
+.industry-photo { width: 100%; height: 210px; object-fit: cover; border-radius: 5px; margin-bottom: 24px; }
+@media (min-width: 641px) and (max-height: 650px) {
+  .business-hero-inner { min-height: calc(100svh - 140px); padding-top: 22px; padding-bottom: 10px; }
+  .business-hero-copy { margin-bottom: 20px; }
+  .business-hero h1 { font-size: 38px; margin-bottom: 14px; }
+  .business-hero .eyebrow { margin-bottom: 12px; }
+  .business-hero-copy > p { font-size: 14px; max-width: 520px; line-height: 1.6; margin-bottom: 18px; }
+  .business-market { margin-top: 10px; }
+  .business-gallery-footer { padding-top: 12px; }
+}
+@media (max-width: 1000px) {
+  .business-hero h1 { font-size: 42px; max-width: 500px; }
+  .business-hero-copy { max-width: 500px; }
+  .business-hero-inner { padding-top: 32px; }
+  .business-gallery-dots { margin-right: 4px; }
+}
+@media (max-width: 640px) {
+  .business-hero-inner { min-height: min(660px, calc(100svh - 125px)); padding-top: 36px; }
+  .business-backdrop { object-position: 64% center; }
+  .business-shade { background: linear-gradient(90deg, oklch(0.17 0.03 259 / 0.8), oklch(0.17 0.03 259 / 0.25)); }
+  .business-hero h1 { font-size: 34px; max-width: 350px; }
+  .business-hero-copy { margin-bottom: 34px; }
+  .business-hero-copy > p { font-size: 14px; max-width: 310px; }
+  .business-gallery-footer { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 14px; }
+  .business-caption { gap: 14px; }
+  .business-caption a { font-size: 14px; }
+  .business-caption p { font-size: 11px; }
+  .business-gallery-controls { justify-content: space-between; width: 100%; }
+  .business-gallery-dots { margin-right: auto; }
+  .business-image-note { margin-top: 5px; }
+  .business-market { margin-top: 14px; }
 }
